@@ -81,7 +81,7 @@ always_ff @(posedge clk_i) begin
   if (~rst_in) begin
     wb_ack_r <= 1'b0;
   end else begin
-    wb_ack_r <= wb_cyc_i & wb_stb_i;
+    wb_ack_r <= wb_cyc_i & wb_stb_i & ~wb_ack_r;
   end
 end
 
