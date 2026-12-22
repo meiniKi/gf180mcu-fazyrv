@@ -357,3 +357,8 @@ make sim-gl
 ```
 Note: Simulation times can get quite long. Select the test(s) to run in the Makefile target.
 
+## Known Issues
+
+- `i_frv_4ccx` is missing the CCX interface due to incomplete connections in `frv_4ccx.sv`.
+- Code execution from SRAM fails when a store instruction to SRAM is executed prior to fetching an instruction from SRAM. As a workaround, an assembler macro can replace every store to SRAM with a jump to a two-instruction sequence (store, jump back) executed from flash.
+- Incorrect gating of the strobe signal prevents using `i_fazyrv_top_8` in combination with `EF_XIP`.
